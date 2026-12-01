@@ -1,4 +1,4 @@
-# GamerZone Backend — Spring Boot 3 + MySQL (DSY1104)
+# GamerZone Backend — Spring Boot 3 + MySQL
 
 API REST oficial del proyecto **GamerZone**, desarrollada de forma independiente al Frontend React + Vite.
 
@@ -11,7 +11,7 @@ API REST oficial del proyecto **GamerZone**, desarrollada de forma independiente
 Por defecto (`src/main/resources/application.properties`), el backend se conecta a:
 - URL: `jdbc:mysql://localhost:3306/gamerzone_db?createDatabaseIfNotExist=true&useSSL=false&serverTimezone=America/Santiago&allowPublicKeyRetrieval=true`
 - Usuario: `root`
-- Contraseña: *(vacía por defecto; ajústala en `application.properties` si tu MySQL tiene clave)*
+- Contraseña: *(vacía por defecto; ajústa en `application.properties` si MySQL tiene clave)*
 
 El esquema SQL de referencia también se incluye en [`database/gamerzone_schema.sql`](database/gamerzone_schema.sql). Al iniciar, `DataInitializer` crea automáticamente los 15 videojuegos iniciales y las cuentas semilla:
 - **Cliente:** `carlos.mendoza@gmail.com` / `Cliente123!`
