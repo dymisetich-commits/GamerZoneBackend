@@ -29,7 +29,7 @@ API REST oficial del proyecto **GamerZone**. El catálogo, la autenticación, lo
 Por defecto (`src/main/resources/application.properties`), el backend se conecta a:
 - URL: `jdbc:mysql://localhost:3306/gamerzone_db?createDatabaseIfNotExist=true&useSSL=false&serverTimezone=America/Santiago&allowPublicKeyRetrieval=true`
 - Usuario: `root`
-- Contraseña: *(vacía por defecto; ajústala en `application.properties` si tu MySQL tiene clave)*
+- Contraseña: *(vacía por defecto; ajústa en `application.properties` si MySQL tiene clave)*
 
 El esquema SQL de referencia se incluye en database/gamerzone_schema.sql. Al iniciar, el backend crea los 15 videojuegos iniciales. No crea cuentas con claves conocidas. Para cuentas de demostracion locales, define SEED_CUSTOMER_PASSWORD y SEED_ADMIN_PASSWORD con claves unicas.
 
