@@ -67,7 +67,7 @@ public class BoletaService {
 
         int total = 0;
         for (BoletaItemRequest itemReq : request.items()) {
-            Producto producto = productoRepository.findById(itemReq.productoId())
+            Producto producto = productoRepository.findByIdForUpdate(itemReq.productoId())
                     .orElseThrow(() -> new ResourceNotFoundException("Producto no encontrado con id: " + itemReq.productoId()));
 
             int cantidad = itemReq.cantidad();
@@ -79,8 +79,13 @@ public class BoletaService {
             producto.setStock(producto.getStock() - cantidad);
             productoRepository.save(producto);
 
-            int subtotal = producto.getPrecio() * cantidad;
-            total += subtotal;
+            int subtotal;
+            try {
+                subtotal = Math.multiplyExact(producto.getPrecio(), cantidad);
+                total = Math.addExact(total, subtotal);
+            } catch (ArithmeticException ex) {
+                throw new BusinessException("El monto de la compra supera el máximo permitido.");
+            }
 
             DetalleBoleta detalle = new DetalleBoleta();
             detalle.setProducto(producto);

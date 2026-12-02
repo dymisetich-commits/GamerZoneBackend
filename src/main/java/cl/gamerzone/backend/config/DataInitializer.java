@@ -6,6 +6,7 @@ import cl.gamerzone.backend.model.Usuario;
 import cl.gamerzone.backend.repository.ProductoRepository;
 import cl.gamerzone.backend.repository.UsuarioRepository;
 import org.springframework.boot.CommandLineRunner;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 
@@ -17,15 +18,21 @@ public class DataInitializer implements CommandLineRunner {
     private final ProductoRepository productoRepository;
     private final UsuarioRepository usuarioRepository;
     private final PasswordEncoder passwordEncoder;
+    private final String customerPassword;
+    private final String adminPassword;
 
     public DataInitializer(
             ProductoRepository productoRepository,
             UsuarioRepository usuarioRepository,
-            PasswordEncoder passwordEncoder
+            PasswordEncoder passwordEncoder,
+            @Value("${app.seed.customer-password:}") String customerPassword,
+            @Value("${app.seed.admin-password:}") String adminPassword
     ) {
         this.productoRepository = productoRepository;
         this.usuarioRepository = usuarioRepository;
         this.passwordEncoder = passwordEncoder;
+        this.customerPassword = customerPassword;
+        this.adminPassword = adminPassword;
     }
 
     @Override
@@ -35,12 +42,12 @@ public class DataInitializer implements CommandLineRunner {
     }
 
     private void seedUsuarios() {
-        if (!usuarioRepository.existsByEmailIgnoreCase("carlos.mendoza@gmail.com")) {
+        if (!customerPassword.isBlank() && !usuarioRepository.existsByEmailIgnoreCase("carlos.mendoza@gmail.com")) {
             Usuario cliente = new Usuario();
             cliente.setRut("18.765.432-1");
             cliente.setNombre("Carlos Mendoza");
             cliente.setEmail("carlos.mendoza@gmail.com");
-            cliente.setPassword(passwordEncoder.encode("Cliente123!"));
+            cliente.setPassword(passwordEncoder.encode(customerPassword));
             cliente.setDireccion("Av. Providencia 1234");
             cliente.setComuna("Providencia");
             cliente.setProvincia("Santiago");
@@ -51,12 +58,12 @@ public class DataInitializer implements CommandLineRunner {
             usuarioRepository.save(cliente);
         }
 
-        if (!usuarioRepository.existsByEmailIgnoreCase("admin@gamerzone.cl")) {
+        if (!adminPassword.isBlank() && !usuarioRepository.existsByEmailIgnoreCase("admin@gamerzone.cl")) {
             Usuario admin = new Usuario();
             admin.setRut("11.111.111-1");
             admin.setNombre("Administrador Principal");
             admin.setEmail("admin@gamerzone.cl");
-            admin.setPassword(passwordEncoder.encode("admin123"));
+            admin.setPassword(passwordEncoder.encode(adminPassword));
             admin.setDireccion("Av. Providencia 1234");
             admin.setComuna("Santiago");
             admin.setProvincia("Santiago");

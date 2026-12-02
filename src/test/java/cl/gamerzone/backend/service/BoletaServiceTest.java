@@ -62,7 +62,7 @@ class BoletaServiceTest {
         prod.setImagen("https://example.com/elden.jpg");
 
         when(usuarioRepository.findByEmailIgnoreCase("carlos.mendoza@gmail.com")).thenReturn(Optional.of(cliente));
-        when(productoRepository.findById(5L)).thenReturn(Optional.of(prod));
+        when(productoRepository.findByIdForUpdate(5L)).thenReturn(Optional.of(prod));
         when(boletaRepository.existsByNumBoleta(anyLong())).thenReturn(false);
         when(boletaRepository.save(any(Boleta.class))).thenAnswer(inv -> {
             Boleta b = inv.getArgument(0);
@@ -94,7 +94,7 @@ class BoletaServiceTest {
         prod.setPrecio(59990);
 
         when(usuarioRepository.findByEmailIgnoreCase("carlos.mendoza@gmail.com")).thenReturn(Optional.of(cliente));
-        when(productoRepository.findById(11L)).thenReturn(Optional.of(prod));
+        when(productoRepository.findByIdForUpdate(11L)).thenReturn(Optional.of(prod));
 
         BoletaCreateRequest request = new BoletaCreateRequest(
                 List.of(new BoletaItemRequest(11L, 3)),

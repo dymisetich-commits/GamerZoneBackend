@@ -1,4 +1,4 @@
--- Script SQL de referencia para MySQL (GamerZone - DSY1104)
+-- Script SQL de referencia para MySQL (GamerZone)
 CREATE DATABASE IF NOT EXISTS gamerzone_db
   CHARACTER SET utf8mb4
   COLLATE utf8mb4_unicode_ci;
