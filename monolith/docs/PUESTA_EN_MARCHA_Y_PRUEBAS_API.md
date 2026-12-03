@@ -13,7 +13,7 @@ Guia local para iniciar MySQL, la API Spring Boot y el frontend con Docker Compo
 Abre PowerShell en la carpeta `backend` del proyecto:
 
 ```powershell
-cd "C:\Users\dylan\OneDrive\Escritorio\GamerZone\backend"
+cd "C:\Users\dylan\OneDrive\Escritorio\GamerZone\GamerZoneBackend"
 ```
 
 Si aun no existe `backend/.env`, crea una copia de la plantilla. No sobrescribas un `.env` existente:

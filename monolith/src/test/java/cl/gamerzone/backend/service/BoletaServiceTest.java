@@ -26,7 +26,7 @@ import java.util.Optional;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyLong;
-import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
 class BoletaServiceTest {
@@ -102,6 +102,9 @@ class BoletaServiceTest {
         );
 
         assertThrows(BusinessException.class, () -> boletaService.crearBoleta("carlos.mendoza@gmail.com", request));
+        assertEquals(1, prod.getStock(), "El intento rechazado no debe modificar el stock.");
+        verify(productoRepository, never()).save(any(Producto.class));
+        verify(boletaRepository, never()).save(any(Boleta.class));
     }
 
     @Test
@@ -139,5 +142,9 @@ class BoletaServiceTest {
         assertEquals(10, prod.getStock());
         assertEquals("Devuelta", devuelta.estado());
         assertNotNull(devuelta.fechaDevolucion());
+
+        assertThrows(BusinessException.class, () -> boletaService.devolverBoleta(100L));
+        assertEquals(10, prod.getStock(), "Una boleta devuelta no debe restituir stock por segunda vez.");
+        verify(productoRepository, times(1)).save(prod);
     }
 }

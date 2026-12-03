@@ -20,6 +20,8 @@ La contraseña del administrador local está en `backend/.env`, en `SEED_ADMIN_P
 
 API REST oficial del proyecto **GamerZone**. El catálogo, la autenticación, los usuarios, las compras y los reportes funcionan como módulos de esta API.
 
+Guías: [puesta en marcha y pruebas de Swagger](docs/PUESTA_EN_MARCHA_Y_PRUEBAS_API.md) y [explicación de las pruebas unitarias](docs/EXPLICACION_PRUEBAS.md).
+
 ## Requisitos
 - **Java 17+**
 - **Maven 3.9+**
