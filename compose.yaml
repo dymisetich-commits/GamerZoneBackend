@@ -46,7 +46,7 @@ services:
 
   frontend:
     build:
-      context: ../frontend
+      context: ../../GamerZoneFrontend
       args:
         VITE_API_URL: /api
     restart: unless-stopped
