@@ -1,32 +1,9 @@
-target/
-/.env
-/.env.*
-!/.env.example
-!.mvn/wrapper/maven-wrapper.jar
-!**/src/main/**/target/
-!**/src/test/**/target/
-
-### STS ###
-.apt_generated
-.classpath
-.factorypath
-.project
-.settings
-.springBeans
-.sts4-cache
-bin/
-
-### IntelliJ IDEA ###
-.idea
-*.iws
-*.iml
-*.ipr
-out/
-
-### VS Code ###
-.vscode/
-
-### Mac / Windows / Logs ###
-.DS_Store
-Thumbs.db
+.env
+**/.env
+**/target/
+.idea/
+**/.idea/
+node_modules/
+dist/
+coverage/
 *.log
